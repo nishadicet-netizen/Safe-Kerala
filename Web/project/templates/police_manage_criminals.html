@@ -1,0 +1,59 @@
+{% include 'policeheader.html' %}
+<body>
+	<h1 align="center">Criminals</h1>
+	<form method="post">
+		<table border=2 align="center"  class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red"></font>Crime Title</th>
+				<td><input type="text" name="crime_title" value="{{data['cr'][0]['crime_title']}}" class="form-control" required="" style="width: 90%;height: 40px"></td>
+			</tr>
+			<tr>
+				
+					<th><font color="red"></font>labourname</th>
+					<td>
+						<select name="lb">
+							<option>Select</option>
+							{% for row in data['lbs']%}
+							<option value="{{row['labour_id']}}">{{row['NAME']}}
+							</option>
+							{% endfor %}
+						</select>
+					</td>
+					</tr>
+						<tr>
+							<td colspan=2 align="center">
+								<input type="submit" name="submit" value="submit">
+							</td>
+						</tr>
+
+					</table>
+
+					<br>
+					<br>
+					<br>
+
+
+					<table border=1 align="center"  class="table" style="width: 700px;background-color: #f1f1c1">
+						<tr>
+							<th><font color="red"></font>Labour Name</th>
+							<th><font color="red"></font>Crime Title</th>
+							<th><font color="red"></font>Date</th>
+							<th><font color="red"></font>Status</th>
+						</tr>
+						<tbody>
+						{% for row in data['cri']%}
+						<td>{{row['NAME']}}</td>
+						<td>{{row['crime_title']}}</td>
+						<td>{{row['date']}}</td>
+						<td>{{row['status']}}</td>
+					</tbody>
+					{% endfor %}
+					</table>
+
+				</form>
+
+				<br>
+				<br>
+				<br>
+{% include 'footer.html' %}
+

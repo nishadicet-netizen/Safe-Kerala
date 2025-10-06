@@ -1,0 +1,26 @@
+{% include 'publicheader.html'%}
+	<h1 align="center">login</h1>
+	<form method="post">
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				
+					<th>username</th>
+					<td>
+						<input type="text" name="username" class="form-control" required="" style="width: 90%;height: 40px"></td>
+					</tr>
+					<tr>
+						<th>password</th>
+						<td>
+							<input type="password" name="password" class="form-control" required=""  style="width: 90%;height: 40px"></td>
+						</tr>
+						<tr>
+							<td colspan=2 align="center">
+								<input type="submit" name="submit" value="submit" class="form-control" style="width: 90%;height: 40px">
+							</td>
+						</tr>
+
+					</table>
+				</form>
+
+{% include 'footer.html' %}				
+

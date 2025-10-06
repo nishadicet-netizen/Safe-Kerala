@@ -1,0 +1,84 @@
+{% include 'policeheader.html'%}
+<body>
+	<h1 align="center">managecrimes</h1>
+	<form method="post">
+		{% if data['updateprt']%}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red"></font>crime title</th>
+				<td>
+					<input type="text" name="crime_title" value="{{data['updateprt'][0]['crime_title']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<!-- <tr>
+				<th>date</th>
+				<td>
+					<input type="date" name="date">
+				</td>
+			</tr> -->
+			<tr>
+				<th><font color="red"></font>description</th>
+				<td>
+					<input type="text" name="description" value="{{data['updateprt'][0]['decription']}}"
+					class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+					
+				<td colspan=2 align="center">
+						<input type="submit" name="update" value="submit">
+					</td>
+			</tr>
+		</table>
+		{% else %}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red"></font>crime title</th>
+				<td>
+					<input type="text" name="crime_title">
+				</td>
+			</tr>
+			
+			<tr>
+				<th><font color="red"></font>description</th>
+				<td>
+					<input type="text" name="description">
+				</td>
+			</tr>
+			<tr>
+					
+				<td colspan=2 align="center">
+						<input type="submit" name="submit" value="submit">
+					</td>
+			</tr>
+		</table>
+		{% endif %}
+
+		<br>
+		<br>
+		<br>
+		<table border=1 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+		<tr>
+			<th><font color="red"></font>crime title</th>
+			<th><font color="red"></font>date</th>
+			<th><font color="red"></font>description</th>
+		</tr>
+		<tbody>
+			{% for row in data['crime_title'] %}
+			<td>{{row['crime_title']}}</td>
+			<td>{{row['date']}}</td>
+			<td>{{row['decription']}}</td>
+			<td><a href="/police/policemanagecriminals?id={{row['crime_id']}}">Manage Criminals</a></td>
+			<td><a href="?action=update&id={{row['crime_id']}}">Update</a></td>
+			<td><a href="?action=delete&id={{row['crime_id']}}">Delete</a></td>
+		</tbody>
+		{% endfor %}
+	</table>
+</form>
+<br><br><br><br><br><br>
+{% include 'footer.html' %}
+
+
+
+
+

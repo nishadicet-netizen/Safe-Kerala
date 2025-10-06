@@ -1,0 +1,23 @@
+ {% include 'policeheader.html' %}
+
+	<h1 align="center">Notification</h1>
+	<form method="post">
+		<table border=2 align="center"  class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th>Title</th>
+				<th>description</th>
+				<th>date</th>
+			</tr>
+			<tbody>
+				<{% for row in data['notify'] %}
+				<td>{{row['title']}}</td>
+				<td>{{row['description']}}</td>
+				<td>{{row['date']}}</td>
+			</tbody>
+			{% endfor %}
+		</table>
+	</form>
+<br>
+<br>
+<br>
+{% include 'footer.html' %}

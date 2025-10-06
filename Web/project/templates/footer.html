@@ -1,0 +1,161 @@
+	
+</div>
+</div>
+</div>
+	<!-- footer start here -->
+	<div class="footer-agile">
+		<div class="container">
+			<div class="footer-btm-agileinfo">
+				<div class="col-md-3 col-xs-3 footer-grid w3social">
+					<!-- <h3>Quick Links</h3>
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="#about" class="scroll">About</a></li>
+						<li><a href="#gallery" class="scroll">Portfolio</a></li>
+						<li><a href="#contact" class="scroll">Contact Us</a></li>
+					</ul> -->
+				</div>
+				<div class="col-md-3 col-xs-3 footer-grid">
+					<h3>Useful Info</h3>
+					<ul>
+						<li><i class="fa fa-map-marker"></i>+012 345 6789</li>
+						<li><i class="fa fa-fax"></i>+987 654 3210</li>
+						<li><i class="fa fa-phone"></i>Kmome St, NY 10002, Canada.</li>
+						<li><i class="fa fa-envelope-o"></i><a href="mailto:example@mail.com">mail@example.com</a></li>
+					</ul>
+				</div>
+				<div class="col-md-6 col-xs-6 footer-grid footer-review">
+					<h3>Few Words</h3>
+					<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
+					<p class="w3l-para-mk">Unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam</p>
+				</div>
+				<div class="clearfix"> </div>
+			</div>
+			<div class="footer-agilem">
+				<div class="col-sm-8 col-xs-9 copy-w3lsright">
+					<p>© 2017 Trendy Travel. All rights reserved | Design by <a href="http://w3layouts.com"> W3layouts.</a></p>
+				</div>
+				<div class="col-sm-4 col-xs-3 social-w3licon">
+					<a href="#" class="social-button twitter"><i class="fa fa-twitter"></i></a>
+					<a href="#" class="social-button facebook"><i class="fa fa-facebook"></i></a>
+					<a href="#" class="social-button google"><i class="fa fa-google-plus"></i></a>
+					<a href="#" class="social-button dribbble"><i class="fa fa-dribbble"></i></a>
+				</div>
+				<div class="clearfix"></div>
+			</div>
+		</div>
+	</div>
+	<!-- //footer end here -->
+
+	<!-- js -->
+	<script src="/static/js/jquery-2.2.3.min.js"></script>
+	<!-- //js -->
+	<!-- Progressive-Effects-Animation-JavaScript -->
+	<script type="text/javascript" src="/static/js/numscroller-1.0.js"></script>
+	<!-- //Progressive-Effects-Animation-JavaScript -->
+	<!-- responsiveslides -->
+	<script src="/static/js/responsiveslides.min.js"></script>
+	<script>
+		// You can also use "$(window).load(function() {"
+		$(function () {
+			// Slideshow 4
+			$("#slider3").responsiveSlides({
+				auto: true,
+				pager: true,
+				nav: false,
+				speed: 500,
+				namespace: "callbacks",
+				before: function () {
+					$('.events').append("<li>before event fired.</li>");
+				},
+				after: function () {
+					$('.events').append("<li>after event fired.</li>");
+				}
+			});
+		});
+	</script>
+	<!-- //responsiveslides -->
+	<!-- simple-lightbox -->
+	<script type="text/javascript" src="/static/js/simple-lightbox.min.js"></script>
+	<script>
+		$(function () {
+			var gallery = $('.agileinfo-gallery-row a').simpleLightbox({
+				navText: ['&lsaquo;', '&rsaquo;']
+			});
+		});
+	</script>
+	<link href='/static/css/simplelightbox.min.css' rel='stylesheet' type='text/css'>
+	<!-- Light-box css -->
+	<!-- //simple-lightbox -->
+	<!-- start-smooth-scrolling -->
+	<script type="text/javascript" src="/static/js/move-top.js"></script>
+	<script type="text/javascript" src="/static/js/easing.js"></script>
+	<script type="text/javascript">
+		jQuery(document).ready(function ($) {
+			$(".scroll").click(function (event) {
+				event.preventDefault();
+
+				$('html,body').animate({
+					scrollTop: $(this.hash).offset().top
+				}, 1000);
+			});
+		});
+	</script>
+	<!-- //end-smooth-scrolling -->
+	<!-- smooth-scrolling-of-move-up -->
+	<script type="text/javascript">
+		$(document).ready(function () {
+			/*
+			var defaults = {
+				containerID: 'toTop', // fading element id
+				containerHoverID: 'toTopHover', // fading element hover id
+				scrollSpeed: 1200,
+				easingType: 'linear' 
+			};
+			*/
+
+			$().UItoTop({
+				easingType: 'easeOutQuart'
+			});
+
+		});
+	</script>
+	<!-- //smooth-scrolling-of-move-up -->
+	<!-- Flexslider-js -->
+	<script type="text/javascript">
+		$(window).load(function () {
+			$("#flexiselDemo1").flexisel({
+				visibleItems: 1,
+				animationSpeed: 1000,
+				autoPlay: false,
+				autoPlaySpeed: 5000,
+				pauseOnHover: true,
+				enableResponsiveBreakpoints: true,
+				responsiveBreakpoints: {
+					portrait: {
+						changePoint: 480,
+						visibleItems: 1
+					},
+					landscape: {
+						changePoint: 640,
+						visibleItems: 1
+					},
+					tablet: {
+						changePoint: 768,
+						visibleItems: 1
+					}
+				}
+			});
+		});
+	</script>
+	<script type="text/javascript" src="/static/js/jquery.flexisel.js"></script>
+	<!-- //Flexslider-js -->
+	<!-- Bootstrap core JavaScript
+================================================== -->
+	<!-- Placed at the end of the document so the pages load faster -->
+	<script src="/static/js/bootstrap.js"></script>
+	<!-- //Bootstrap core JavaScript -->
+
+</body>
+
+</html>

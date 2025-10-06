@@ -1,0 +1,47 @@
+{% include 'adminheader.html'%}
+<body>
+	<h1 align="center">skills</h1>
+	<form method="post">
+		{% if data['updateprt']%}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red">skill_title</font></th>
+				<td>
+					<input type="text" name="skill_title" value="{{data['updateprt'][0]['skill_title']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<td colspan=2 align="center">
+					<input type="submit" name="update" value="update" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+
+		</table>
+		{% else %}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red">skill_title</font></th>
+				<td>
+					<input type="text" name="skill_title" class="form-control" required="" style="width: 90%;height: 40px" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<td colspan=2 align="center">
+					<input type="submit" name="submit" value="submit" class="form-control" required="" style="width: 90%;height: 40px">
+					<tr>
+			</table>
+			{% endif %}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+				<tr>
+					<th><font color="red">skill_title</font></th>
+				</tr>
+				<tbody>
+					{% for row in data['skill_title'] %}
+					<td>{{row['skill_title']}}</td>
+					<td><a href="?action=update&id={{row['skill_id']}}">Update</a></td>
+					<td><a href="?action=delete&id={{row['skill_id']}}">Delete</a></td>
+				</tbody>
+				{% endfor %}
+			</table>
+	</form>
+{% include 'footer.html' %}

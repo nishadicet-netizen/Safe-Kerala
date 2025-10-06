@@ -1,0 +1,22 @@
+{% include 'adminheader.html' %}
+
+	<h1 align="center">feedback</h1>
+	<form method="post">
+		<table border=2 align="center" class="table"  style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red">username</font></th>
+				<th><font color="red">feedback</font></th>
+				<th><font color="red">date</font></th>
+			</tr>
+			<tbody>
+				{% for row in data['feed'] %}
+				<td>{{row['NAME']}}</td>
+				<td>{{row['description']}}</td>
+				<td>{{row['date']}}</td>
+			</tbody>
+			{% endfor %}
+		</table>
+	</form>
+</body>
+</html>
+{% include 'footer.html' %}

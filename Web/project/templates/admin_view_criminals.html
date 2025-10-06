@@ -1,0 +1,22 @@
+{% include 'adminheader.html' %}
+<body> 
+	<h1 align="center">view criminals</h1>
+	<form method="post">
+		<table border=2 align="center"  style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red">name</font></th>
+				<th><font color="red">crime title</font></th>
+				<th><font color="red">date</font></th>
+				<th><font color="red">status</font></th>
+				</tr>
+			<tbody>
+				{% for row in data['criminals'] %}
+				<td>{{row['NAME']}}</td>
+				<td>{{row['crime_title']}}</td>
+				<td>{{row['date']}}</td>
+				<td>{{row['status']}}</td>
+			</tbody>
+			{% endfor %}
+		</table>
+	</form>
+{% include 'footer.html' %}

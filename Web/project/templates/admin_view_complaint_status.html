@@ -1,0 +1,24 @@
+ {% include 'adminheader.html' %}
+
+	<h1 align="center">Complaint Status</h1>
+	<form method="post">
+		<table border=2 align="center"  class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th>Name</th>
+				<th>Date</th>
+				<th>Compaint</th>
+				<th>Reply</th>
+			</tr>
+			<tbody>
+				<{% for row in data['notify'] %}
+				<td>{{row['firstname']}} {{row['firstname']}}</td>
+				<td>{{row['description']}}</td>
+				<td>{{row['reply']}}</td>
+			</tbody>
+			{% endfor %}
+		</table>
+	</form>
+<br>
+<br>
+<br>
+{% include 'footer.html' %}

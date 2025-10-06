@@ -1,0 +1,118 @@
+{% include 'adminheader.html' %}
+<body>
+	<h1 align="center">police</h1>
+	<form method="post">
+		{% if data['updateprt']%}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red">Station Name</font></th>
+				<td>
+					<input type="text" name="station_name" value="{{data['updateprt'][0]['station_name']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Pincode</font></th>
+				<td>
+					<input type="text" name="pincode" value="{{data['updateprt'][0]['pincode']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Place</font></th>
+				<td>
+					<input type="text" name="place" value="{{data['updateprt'][0]['place']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Phone</font></th>
+				<td>
+					<input type="text" name="phone" value="{{data['updateprt'][0]['phone']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Email</font></th>
+				<td>
+					<input type="text" name="email" value="{{data['updateprt'][0]['email']}}" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+				<tr>
+					
+				<td colspan=2 align="center">
+						<input type="submit" name="update" value="submit" class="form-control"  style="width: 90%;height: 40px">
+					</td>
+			</tr>
+		</table>
+		{% else %}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red">Station name</font></th>
+				<td>
+					<input type="text" name="station_name" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Pincode</font></th>
+				<td>
+					<input type="text" name="pincode" class="form-control" required="" style="width: 90%;height: 40px" pattern="[0-9]{6}">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Place</font></th>
+				<td>
+					<input type="text" name="place" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Phone</font></th>
+				<td>
+					<input type="text" name="phone" class="form-control" required="" style="width: 90%;height: 40px" pattern="[0-9]{10}">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red">Email</font></th>
+				<td>
+					<input type="email" name="email" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+				<tr>
+					<th><font color="red">Username</font></th>
+					<td>
+						<input type="text" name="username" class="form-control" required="" style="width: 90%;height: 40px">
+					</td>
+				</tr>
+					<tr>
+						<th><font color="red">Password</font></th>
+						<td>
+							<input type="password" name="password" class="form-control" required="" style="width: 90%;height: 40px">
+						</td>
+					</tr>
+					<tr>
+				<td colspan=2 align="center">
+						<input type="submit" name="submit" value="submit" class="form-control" required="" style="width: 90%;height: 40px">
+					</td>
+			</tr>
+		</table>
+		{% endif %}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+		<tr>
+			<th><font color="red">station name</font></th>
+			<th><font color="red">pincode</font></th>
+			<th><font color="red">place</font></th>
+			<th><font color="red">phone</font></th>
+			<th><font color="red">email</font></th>
+		</tr>
+		<tbody>
+			{% for row in data['station_name'] %}
+			<td>{{row['station_name']}}</td>
+			<td>{{row['pincode']}}</td>
+			<td>{{row['place']}}</td>
+			<td>{{row['phone']}}</td>
+			<td>{{row['email']}}</td>
+			<td><a href="?action=update&id={{row['police_id']}}">Update</a></td>
+			<td><a href="?action=delete&id={{row['police_id']}}">Delete</a></td>
+		</tbody>
+		{% endfor %}
+	</table>
+			</form>
+		
+
+
+{% include 'footer.html' %}s

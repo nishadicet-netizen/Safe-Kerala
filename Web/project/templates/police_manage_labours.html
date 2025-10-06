@@ -1,0 +1,154 @@
+{% include 'policeheader.html' %}
+	<h1 align="center">manage labours</h1>
+	<form method="post" enctype="multipart/form-data">
+		{% if data['updateprt']%}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red"></font>firstname</th>
+				<td>
+					<input type="text" required name="firstname"  value="{{data['updateprt'][0]['firstname']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>lastname</th>
+				<td>
+					<input type="text" required name="lastname" value="{{data['updateprt'][0]['lastname']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>state</th>
+				<td>
+					<input type="text" name="state" required value="{{data['updateprt'][0]['state']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>phone</th>
+				<td>
+					<input type="text" name="phone" value="{{data['updateprt'][0]['phone']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>dob</th>
+				<td>
+					<input type="date" name="dob"  value="{{data['updateprt'][0]['dob']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+	
+				<tr>
+					<th><font color="red"></font>photo</th>
+					<td>
+					<input type="file" name="image" value="{{data['updateprt'][0]['photo']}}" class="form-control" required="" style="width: 90%;height: 40px">
+				</td>
+			</tr>
+			
+			
+			<tr>
+				<td colspan=2 align="center">
+						<input type="submit" name="update" value="submit">
+					</td>
+			</tr>
+		</table>
+		{% else %}
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red"></font>firstname</th>
+				<td>
+					<input type="text" name="firstname" required="">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>lastname</th>
+				<td>
+					<input type="text" name="lastname" required="">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>Skills</th>
+				<td>
+					<select name="skill">
+					<option>select</option>
+				{% for row in data['skills'] %}
+						<option value="{{row['skill_id']}}">{{row['skill_title']}}</option>
+					{% endfor %}
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>state</th>
+				<td>
+					<input type="text" name="state" required="">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>phone</th>
+				<td>
+					<input type="text" name="phone" pattern="[0-9]{10}" maxlength="10" required="">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>dob</th>
+				<td>
+					<input type="date" name="dob" required="">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>gender</th>
+				<td>
+					<input type="radio" name="gender" value="male">Male
+					<input type="radio" name="gender" value="female">Female
+				</td>
+			</tr>
+				<tr>
+					<th><font color="red"></font>photo</th>
+					<td>
+					<input type="file" name="image">
+				</td>
+			</tr>
+			<tr>
+				<th><font color="red"></font>aadhar no</th>
+				<td>
+					<input type="text" name="aadharno" required="" pattern="[0-9]{11}" maxlength="11">
+				</td>
+			</tr>
+			
+			
+			<tr>
+				<td colspan=2 align="center">
+						<input type="submit" name="submit" value="submit">
+					</td>
+			</tr>
+		</table>
+		{% endif %}
+
+		<br>
+		<br>
+		<br>
+		<table border=2 align="center" class="table" style="width: 700px;background-color: #f1f1c1">
+			<tr>
+				<th><font color="red"></font>Name</th>
+				<th><font color="red"></font>state</th>
+				<th><font color="red"></font>phone</th>
+				<th><font color="red"></font>dob</th>
+				<th><font color="red"></font>gender</th>
+				<th><font color="red"></font>photo</th>
+				<th><font color="red"></font>aadhar no</th>
+			</tr>
+			<tbody>
+				{% for row in data['firstname'] %}
+				<td>{{row['NAME']}}</td>
+				<td>{{row['state']}}</td>
+				<td>{{row['phone']}}</td>
+				<td>{{row['dob']}}</td>
+				<td>{{row['gender']}}</td>
+				<td><img src="/{{row['photo']}}" width="200" height="200"></img></td>
+				<td>{{row['aadhar no']}}</td>
+			<td><a href="?action=delete&id={{row['labour_id']}}">Delete</a></td>
+			<td><a href="?action=update&id={{row['labour_id']}}">Update</a></td>
+		</tbody>
+		{% endfor %}
+	</table>
+	</form>
+	<br>
+	<br>
+	<br>
+{% include 'footer.html' %}
